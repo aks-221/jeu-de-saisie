@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jeu de Saisie Rapide</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="wrapper" aria-label="Jeu de saisie rapide">
+    <div style="position:relative; margin-bottom:8px;">
+      <h1>Jeu de Saisie Rapide</h1>
+      <div class="badge" id="modeBadge">Prêt</div>
+    </div>
+    <div class="stats" aria-label="Statistiques">
+      <div class="stat">
+        <span class="label">Score</span>
+        <span class="value" id="score">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">Temps</span>
+        <span class="value" id="timer">60s</span>
+      </div>
+      <div class="stat">
+        <span class="label">MPM</span>
+        <span class="value" id="wpm">0</span>
+      </div>
+      <div class="stat">
+        <span class="label">Précision</span>
+        <span class="value" id="accuracy">0%</span>
+      </div>
+    </div>
+
+    <div class="progress-wrapper" aria-label="Barre de progression du temps">
+      <div class="progress" id="progressBar"></div>
+    </div>
+
+    <div class="word-box" id="currentWord">Cliquez sur "Commencer" pour jouer !</div>
+
+    <div class="input-wrapper">
+      <input type="text" id="wordInput" placeholder="Tapez le mot ici..." autocomplete="off" disabled aria-label="Champ de saisie du mot">
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-primary" id="startBtn">Commencer</button>
+      <button class="btn btn-secondary" id="resetBtn">Recommencer</button>
+    </div>
+    <div class="small">Tape les mots affichés le plus rapidement possible. Le jeu dure 60 secondes.</div>
+
+    <div class="result-overlay hidden" id="resultOverlay" aria-live="polite">
+      <h2>Temps écoulé !</h2>
+      <div class="score-box">
+        <div class="score-card">
+          <div>Score</div>
+          <div style="font-size:1.5rem;" id="finalScore">0</div>
+        </div>
+        <div class="score-card">
+          <div>MPM</div>
+          <div style="font-size:1.5rem;" id="finalWPM">0</div>
+        </div>
+        <div class="score-card">
+          <div>Précision</div>
+          <div style="font-size:1.5rem;" id="finalAccuracy">0%</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="playAgain">Rejouer</button>
+    </div>
+    <div class="footer">Mots choisis aléatoirement. Bonne frappe !</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
